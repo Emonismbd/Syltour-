@@ -1,0 +1,893 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated SylTour user account profile storing role and verification/approval state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display name of the user.",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number including country dialing code.",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Profile avatar URL.",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "role": {
+          "type": "string",
+          "description": "Platform account role.",
+          "enum": ["tourist", "hotel_manager", "tour_guide", "admin"]
+        },
+        "approvalStatus": {
+          "type": "string",
+          "description": "Approval state for partner roles.",
+          "enum": ["approved", "pending", "rejected"]
+        },
+        "authProvider": {
+          "type": "string",
+          "description": "Authentication method used to register.",
+          "enum": ["password", "google"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phone",
+        "avatar",
+        "role",
+        "approvalStatus",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-provisioned administrator access marker.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "User-saved sanctuary or hotel bookmark.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["destination", "hotel"]
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["itemId", "itemType", "userId", "createdAt"]
+    },
+    "SavedTrip": {
+      "title": "SavedTrip",
+      "description": "User-saved custom AI expedition itinerary.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1500
+        },
+        "travelersLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "totalCostBdt": {
+          "type": "number"
+        },
+        "perPersonBdt": {
+          "type": "number"
+        },
+        "transitKm": {
+          "type": "number"
+        },
+        "haorWaterKm": {
+          "type": "number"
+        },
+        "breakdown": {
+          "type": "object"
+        },
+        "days": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "summary",
+        "travelersLabel",
+        "totalCostBdt",
+        "perPersonBdt",
+        "transitKm",
+        "haorWaterKm",
+        "breakdown",
+        "days",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Destination": {
+      "title": "Destination",
+      "description": "Sylhet sanctuary or landmark catalog record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "district": {
+          "type": "string",
+          "enum": ["Sylhet", "Sunamganj", "Moulvibazar", "Habiganj"]
+        },
+        "upazila": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "categoryLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "biome": {
+          "type": "string",
+          "enum": [
+            "Swamp Forests",
+            "Waterfalls",
+            "Tea Gardens",
+            "Haors & Wetlands",
+            "Sacred Heritage",
+            "River Confluences"
+          ]
+        },
+        "seasonTag": {
+          "type": "string",
+          "enum": ["monsoon", "winter", "spring", "all"]
+        },
+        "bestSeason": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "duration": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "entryFeeBdt": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "highlights": { "type": "array" },
+        "image": { "type": "string", "minLength": 1, "maxLength": 300000 },
+        "alt": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "verified": { "type": "boolean" },
+        "ecoCertified": { "type": "boolean" },
+        "hiddenGem": { "type": "boolean" },
+        "mapX": { "type": "number" },
+        "mapY": { "type": "number" },
+        "isHouseboatSlip": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "district",
+        "upazila",
+        "categoryLabel",
+        "biome",
+        "seasonTag",
+        "bestSeason",
+        "duration",
+        "entryFeeBdt",
+        "rating",
+        "reviewCount",
+        "description",
+        "highlights",
+        "image",
+        "alt",
+        "verified",
+        "ecoCertified",
+        "hiddenGem",
+        "mapX",
+        "mapY",
+        "isHouseboatSlip",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Hotel": {
+      "title": "Hotel",
+      "description": "Eco-resort, heritage bungalow, or houseboat listing managed by admin or approved hotel managers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "district": {
+          "type": "string",
+          "enum": ["Sylhet", "Sunamganj", "Moulvibazar", "Habiganj"]
+        },
+        "badgeLocation": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "classification": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "stars": { "type": "number" },
+        "typology": {
+          "type": "string",
+          "enum": [
+            "Luxury Eco-Resort",
+            "Heritage Tea Bungalow",
+            "Boutique Lake Villa",
+            "Haor Premium Houseboat",
+            "Rainforest Forest Lodge"
+          ]
+        },
+        "location": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "score": { "type": "number" },
+        "scoreLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "reviewCount": { "type": "number" },
+        "selectedRoom": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "roomSpecs": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "roomDescription": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "amenities": { "type": "array" },
+        "inclusionTags": { "type": "array" },
+        "priceRateLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "priceBdt": { "type": "number" },
+        "priceUnit": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "taxNote": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "photoCount": { "type": "number" },
+        "freeCancellation": { "type": "boolean" },
+        "image": { "type": "string", "minLength": 1, "maxLength": 300000 },
+        "alt": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "roomOptions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "district",
+        "badgeLocation",
+        "classification",
+        "stars",
+        "typology",
+        "location",
+        "score",
+        "scoreLabel",
+        "reviewCount",
+        "selectedRoom",
+        "roomSpecs",
+        "roomDescription",
+        "amenities",
+        "inclusionTags",
+        "priceRateLabel",
+        "priceBdt",
+        "priceUnit",
+        "taxNote",
+        "photoCount",
+        "freeCancellation",
+        "image",
+        "alt",
+        "roomOptions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TourGuide": {
+      "title": "TourGuide",
+      "description": "Certified Sylheti tour guide directory record.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "district": {
+          "type": "string",
+          "enum": ["Sylhet", "Sunamganj", "Moulvibazar", "Habiganj"]
+        },
+        "bio": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "languages": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "specialization": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "rating": { "type": "number" },
+        "toursCompleted": { "type": "number" },
+        "rateBdt": { "type": "number" },
+        "image": { "type": "string", "minLength": 1, "maxLength": 300000 },
+        "alt": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "role",
+        "district",
+        "bio",
+        "languages",
+        "specialization",
+        "rating",
+        "toursCompleted",
+        "rateBdt",
+        "image",
+        "alt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CulinaryDish": {
+      "title": "CulinaryDish",
+      "description": "Sylheti culinary signature dish & restaurant highlight.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "restaurant": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "district": {
+          "type": "string",
+          "enum": ["Sylhet", "Sunamganj", "Moulvibazar", "Habiganj"]
+        },
+        "priceBdt": { "type": "number" },
+        "spiceLevel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 300000 },
+        "alt": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "category",
+        "name",
+        "description",
+        "restaurant",
+        "district",
+        "priceBdt",
+        "spiceLevel",
+        "image",
+        "alt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TourPackage": {
+      "title": "TourPackage",
+      "description": "Curated eco-expedition package across Greater Sylhet.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "duration": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "districts": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "highlights": { "type": "array" },
+        "includes": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "priceBdt": { "type": "number" },
+        "rating": { "type": "number" },
+        "image": { "type": "string", "minLength": 1, "maxLength": 300000 },
+        "alt": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "duration",
+        "districts",
+        "highlights",
+        "includes",
+        "priceBdt",
+        "rating",
+        "image",
+        "alt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer reservation for a stay, tour guide, package, itinerary, or restaurant.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "refCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "partnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["stay", "guide", "package", "itinerary", "restaurant"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "targetTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "targetSubtitle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "targetImage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300000
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "guestEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "guestPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32
+        },
+        "checkInDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "nightsOrDays": {
+          "type": "number"
+        },
+        "totalBdt": {
+          "type": "number"
+        },
+        "ecoFundBdt": {
+          "type": "number"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "completed", "cancelled"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bkash", "nagad", "card", "pay_on_arrival"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "verifying", "paid", "refunded"]
+        },
+        "transactionId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "paidBdt": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "refCode",
+        "userId",
+        "partnerId",
+        "targetType",
+        "targetId",
+        "targetTitle",
+        "targetSubtitle",
+        "targetImage",
+        "guestName",
+        "guestEmail",
+        "guestPhone",
+        "checkInDate",
+        "nightsOrDays",
+        "totalBdt",
+        "ecoFundBdt",
+        "notes",
+        "status",
+        "paymentMethod",
+        "paymentStatus",
+        "transactionId",
+        "paidBdt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified traveler rating and field review for a destination or hotel.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "authorAvatar": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["destination", "hotel"]
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 600
+        },
+        "visitDate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "featuredOnHome": {
+          "type": "boolean",
+          "description": "Whether an admin pinned this review to the homepage Voices of the Valley section."
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "Whether an admin hid this review from public display."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "authorName",
+        "authorAvatar",
+        "targetType",
+        "targetId",
+        "targetName",
+        "rating",
+        "comment",
+        "visitDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Email subscriber to the Tea Leaf Chronicle eco-tourism dispatch.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "subscribedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "email", "source", "subscribedAt"]
+    },
+    "PaymentSettings": {
+      "title": "PaymentSettings",
+      "description": "Admin-managed platform checkout wallet numbers and payment method availability.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bkashNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32
+        },
+        "bkashAccountType": {
+          "type": "string",
+          "enum": ["Merchant", "Personal", "Agent"]
+        },
+        "nagadNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32
+        },
+        "nagadAccountType": {
+          "type": "string",
+          "enum": ["Merchant", "Personal", "Agent"]
+        },
+        "bkashEnabled": {
+          "type": "boolean"
+        },
+        "nagadEnabled": {
+          "type": "boolean"
+        },
+        "cardGatewayEnabled": {
+          "type": "boolean"
+        },
+        "payOnArrivalEnabled": {
+          "type": "boolean"
+        },
+        "demoSandboxEnabled": {
+          "type": "boolean",
+          "description": "Enables interactive bKash/Nagad Demo Sandbox checkout without requiring manual TrxID entry."
+        },
+        "paymentInstructions": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "bkashNumber",
+        "bkashAccountType",
+        "nagadNumber",
+        "nagadAccountType",
+        "bkashEnabled",
+        "nagadEnabled",
+        "cardGatewayEnabled",
+        "payOnArrivalEnabled",
+        "paymentInstructions",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User account profiles containing PII (email, phone) and RBAC role/approval state."
+    },
+    "/users/{userId}/wishlist/{itemId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Authenticated user's bookmarked destinations and hotels."
+    },
+    "/users/{userId}/savedTrips/{tripId}": {
+      "schema": { "$ref": "#/entities/SavedTrip" },
+      "description": "Authenticated user's saved AI itineraries."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator directory (read-only from client)."
+    },
+    "/destinations/{destId}": {
+      "schema": { "$ref": "#/entities/Destination" },
+      "description": "Publicly readable Sylhet attractions directory managed by platform admins."
+    },
+    "/hotels/{hotelId}": {
+      "schema": { "$ref": "#/entities/Hotel" },
+      "description": "Publicly readable eco-stays managed by admins and approved hotel managers."
+    },
+    "/tourGuides/{guideId}": {
+      "schema": { "$ref": "#/entities/TourGuide" },
+      "description": "Publicly readable tour guides managed by admins and approved tour guides."
+    },
+    "/dishes/{dishId}": {
+      "schema": { "$ref": "#/entities/CulinaryDish" },
+      "description": "Publicly readable Sylheti culinary signature dishes managed by admins."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/TourPackage" },
+      "description": "Publicly readable tour packages managed by admins and approved partners."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Live customer reservations visible to the traveler, assigned partner, and admins."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Verified traveler reviews for destinations and eco-stays."
+    },
+    "/newsletterSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Tea Leaf Chronicle email subscribers (write-only for visitors, readable by admins)."
+    },
+    "/platformSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/PaymentSettings" },
+      "description": "Publicly readable checkout wallet configuration managed exclusively by admins."
+    }
+  }
+}

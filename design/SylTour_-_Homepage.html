@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed": "#ffdbcc", "inverse-primary": "#a6d0bd", "on-primary-fixed-variant": "#274e40", "primary-fixed-dim": "#a6d0bd", "surface-container-low": "#eef5f0", "on-error-container": "#93000a", "surface": "#f4fbf6", "surface-dim": "#d4dcd7", "on-tertiary-fixed": "#351000", "on-primary-container": "#91baa8", "on-background": "#161d1a", "on-primary": "#ffffff", "primary-fixed": "#c1ecd9", "outline": "#717974", "tertiary-fixed-dim": "#ffb693", "inverse-on-surface": "#ebf2ed", "surface-bright": "#f4fbf6", "on-primary-fixed": "#002117", "tertiary": "#511e01", "inverse-surface": "#2b322f", "on-tertiary-container": "#f09d74", "on-secondary-fixed": "#151e18", "on-secondary": "#ffffff", "surface-container-lowest": "#ffffff", "secondary-container": "#dbe5db", "surface-container-high": "#e3eae5", "on-error": "#ffffff", "secondary-fixed": "#dbe5db", "on-secondary-container": "#5d675f", "on-secondary-fixed-variant": "#404942", "secondary-fixed-dim": "#bfc9c0", "surface-tint": "#3f6657", "secondary": "#576159", "outline-variant": "#c1c8c3", "surface-variant": "#dde4df", "error-container": "#ffdad6", "on-surface": "#161d1a", "primary-container": "#244b3d", "error": "#ba1a1a", "surface-container": "#e8f0eb", "primary": "#0a3427", "background": "#f4fbf6", "surface-container-highest": "#dde4df", "on-tertiary-fixed-variant": "#713616", "on-tertiary": "#ffffff", "tertiary-container": "#6d3313", "on-surface-variant": "#414844" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-mobile": "1rem", "margin-mobile": "1.25rem", "margin": "3rem", "space-xl": "2.5rem", "space-sm": "0.5rem", "gutter": "1.5rem", "space-2xl": "4rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-md": "1rem" }, "fontFamily": { "body-xl": [ "Inter" ], "headline-md": [ "Playfair Display" ], "label-md": [ "Inter" ], "body-lg": [ "Inter" ], "display-hero": [ "Playfair Display" ], "body-sm": [ "Inter" ], "label-lg": [ "Inter" ], "body-md": [ "Inter" ], "label-sm": [ "Inter" ], "headline-xl-mobile": [ "Playfair Display" ], "display-hero-mobile": [ "Playfair Display" ], "headline-lg": [ "Playfair Display" ], "headline-xl": [ "Playfair Display" ], "headline-sm": [ "Playfair Display" ] }, "fontSize": { "body-xl": [ "18px", { "lineHeight": "30px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "500" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "26px", "fontWeight": "400" } ], "display-hero": [ "56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "18px", "fontWeight": "400" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "body-md": [ "14px", { "lineHeight": "22px", "fontWeight": "400" } ], "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" } ], "headline-xl-mobile": [ "30px", { "lineHeight": "38px", "fontWeight": "600" } ], "display-hero-mobile": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "500" } ], "headline-xl": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(24,55,45,0.05)]"><div class="h-20 w-full px-margin-mobile lg:px-margin flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-md shrink-0"><img alt="SylTour Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrAab_T6YaYciH941q4mBvEPl-K190y7n0CNSG9DMITotcE9TRpnzgem9NAwguHCQKC--oODxWc3VPlzzLlpRtRcS1PcU2SajUsZjKemMtaMU0A8YK4cTugwhGJkyRqijz7QfuiRt6uIQzBKbPcB2cyBYN6XyW68XkmzzTWgczv2YJTZy4IvVBw7JOlAkkOEmHPgga3xdw_I6smV0l60KY1arlxHN6wbHJHnwWb7ZHc"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-semibold tracking-tight">SylTour</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Discover Sylhet</span></div></div><nav class="hidden xl:flex items-center gap-space-lg" data-active-classes="text-primary font-semibold border-b-2 border-primary"><a aria-current="page" class="transition-colors py-space-xs text-primary font-semibold border-b-2 border-primary" data-path="home" href="#">Home</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="destinations" href="#">Destinations</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="hotels" href="#">Hotels</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="tour-guides" href="#">Tour Guides</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="restaurants-and-food" href="#">Restaurants &amp; Food</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors py-space-xs" data-path="tour-packages" href="#">Tour Packages</a></nav><div class="flex items-center gap-space-md shrink-0"><a class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-primary-container text-on-primary hover:bg-primary transition-all shadow-[0_2px_8px_-2px_rgba(24,55,45,0.05)]" data-path="ai-trip-planner" href="#"><span class="material-symbols-outlined text-[16px] text-tertiary-fixed">auto_awesome</span><span class="font-label-md text-label-md font-semibold tracking-wide">AI Trip Planner</span></a><div class="hidden md:flex items-center bg-surface-container px-space-sm py-space-xs rounded-lg text-on-surface"><span class="material-symbols-outlined text-[16px] mr-space-xs text-secondary">payments</span><select aria-label="Currency Selector" class="bg-transparent font-label-sm text-label-sm text-on-surface font-medium focus:outline-none cursor-pointer"><option value="BDT">BDT ৳</option><option value="USD">USD $</option></select></div><div class="hidden sm:flex items-center gap-space-xs"><a class="px-space-md py-space-xs rounded-lg font-label-md text-label-md text-primary hover:bg-surface-container transition-colors" data-path="login" href="#">Sign In</a><a class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors" data-path="signup" href="#">Sign Up</a></div><div class="relative flex items-center pl-space-xs"><button aria-label="User profile" class="flex items-center gap-space-xs p-space-xs rounded-full hover:bg-surface-container transition-colors focus:outline-none" type="button"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvFuCEu4yXV8WW99xz555DrK8lF6diQKPXz1ugMOcOVxjGaC2gO6aE8QFcizOYmD7vVWSosSl6NJ1od9ipatj22TAO2TXbnrqXSV3fbk_TjpU6hkSeMYlgFHeASRXV_5In1QwNDYm_2mQuBjxMTs8F5Oln0PvjWw6LPjwSIkoVKuXoW53xI2HLqdzrcjox70nHlMapVbRnh-FiMMuxbgozStmQchHRzXIoN27ueQ"/><span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span></button></div></div></div></header><main class="w-full pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- HERO SECTION WITH INTEGRATED SEARCH WIDGET -->
+<section class="relative w-full -mt-20 overflow-hidden bg-primary-container">
+<!-- Atmospheric Ambient Hero Canvas -->
+<div class="relative w-full min-h-[720px] lg:min-h-[820px] flex items-center justify-center">
+<div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-60 scale-105 transition-transform duration-1000 ease-out" data-alt="Cinematic panoramic view of Sreemangal lush rolling green tea terraces shrouded in ethereal morning mist with sunbeams cutting through ancient shade trees, rich emerald foliage, deep natural greens, warm golden light, cinematic travel photography reminiscent of high-end National Geographic editorial in Bangladesh" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBcndYMXfEwyhXUwq0y5uqUSbnEN8f9MpIyfRoAAixwbBwlXoDWAN20zH3GfNhnqIPt4x2RyZVByZaJtTU17-8wXdMOI4VhBMWJl_apOUktCAt7K8gJB3u9gdmO5ZkIg6odDtwhKBQBOti8RgivxSwwnHJ4M5tAnZAo4BNVF_AIRFXsS91bzTQkMsJ8DugSF2VI8LZ0dSev1wzLA06qiqqX_aMV9tRJLxoaxPgd6g')">
+</div>
+<!-- Gradient Scrim for Readability -->
+<div class="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-surface"></div>
+<!-- Hero Typographic & Search Layer -->
+<div class="relative z-10 w-full max-w-[1320px] mx-auto px-margin-mobile lg:px-margin pt-36 pb-24 flex flex-col items-center text-center">
+<!-- Botanical Micro-label -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-surface/15 backdrop-blur-md text-surface mb-space-md shadow-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">eco</span>
+<span class="font-label-sm text-label-sm tracking-widest uppercase text-surface font-semibold">The Editorial Gateway to Surma &amp; Barak Valleys</span>
+</div>
+<!-- Monumental Editorial Title -->
+<h1 class="font-display-hero text-display-hero text-surface max-w-4xl tracking-tight leading-[1.08] mb-space-md">
+          Discover the Soul &amp; Verdant Mist of <span class="italic font-normal text-tertiary-fixed">Sylhet</span>
+</h1>
+<p class="font-body-xl text-body-xl text-primary-fixed max-w-2xl font-light mb-space-2xl text-balance">
+          Explore hidden freshwater swamps, undulating vintage tea gardens, and crystal-clear stone rivers across Sylhet, Sunamganj, Moulvibazar, and Habiganj.
+        </p>
+<!-- Floating Multi-Service Search Terminal -->
+<div class="w-full max-w-5xl bg-surface-container-lowest/95 backdrop-blur-xl rounded-xl shadow-xl p-space-md lg:p-space-lg text-left transition-all">
+<!-- Navigation Tabs -->
+<div class="flex items-center gap-space-xs pb-space-md mb-space-md overflow-x-auto scrollbar-none" id="search-tabs">
+<button class="tab-btn active px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-primary text-on-primary font-semibold flex items-center gap-space-xs shadow-sm transition-all" data-tab="destinations" type="button">
+<span class="material-symbols-outlined text-[18px]">explore</span> Destinations
+            </button>
+<button class="tab-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all flex items-center gap-space-xs" data-tab="stays" type="button">
+<span class="material-symbols-outlined text-[18px]">cottage</span> Stays &amp; Tea Bungalows
+            </button>
+<button class="tab-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all flex items-center gap-space-xs" data-tab="guides" type="button">
+<span class="material-symbols-outlined text-[18px]">person_pin_circle</span> Licensed Guides
+            </button>
+<button class="tab-btn px-space-md py-space-xs rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all flex items-center gap-space-xs" data-tab="packages" type="button">
+<span class="material-symbols-outlined text-[18px]">travel_explore</span> Eco Packages
+            </button>
+</div>
+<!-- Input Fields Row -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-center">
+<!-- Location Input -->
+<div class="md:col-span-4 bg-surface-container-low rounded-lg p-space-sm hover:bg-surface-container transition-colors">
+<label class="block font-label-sm text-label-sm text-secondary uppercase font-semibold">Location / Sanctuary</label>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none placeholder:text-outline font-medium" placeholder="Jaflong, Tanguar Haor, Sreemangal..." type="text" value="Tanguar Haor, Sunamganj"/>
+</div>
+</div>
+<!-- Dates Input -->
+<div class="md:col-span-3 bg-surface-container-low rounded-lg p-space-sm hover:bg-surface-container transition-colors">
+<label class="block font-label-sm text-label-sm text-secondary uppercase font-semibold">Travel Timeline</label>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_month</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none font-medium cursor-pointer" type="text" value="18 Oct - 22 Oct"/>
+</div>
+</div>
+<!-- Guests Counter -->
+<div class="md:col-span-3 bg-surface-container-low rounded-lg p-space-sm hover:bg-surface-container transition-colors">
+<label class="block font-label-sm text-label-sm text-secondary uppercase font-semibold">Explorers &amp; Rooms</label>
+<div class="flex items-center gap-space-xs mt-0.5">
+<span class="material-symbols-outlined text-primary text-[20px]">group</span>
+<span class="w-full font-body-md text-body-md text-on-surface font-medium">2 Adults, 1 Eco-Suite</span>
+</div>
+</div>
+<!-- CTA Button -->
+<div class="md:col-span-2">
+<button class="w-full h-14 bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg font-semibold flex items-center justify-center gap-space-xs shadow-md transition-all active:scale-[0.98]" type="button">
+<span>Explore Sylhet</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Quick Trending Tags -->
+<div class="mt-space-md pt-space-xs flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-secondary font-semibold uppercase tracking-wider">Trending:</span>
+<a class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm hover:bg-secondary-container transition-colors" href="#">Ratargul Swamp Forest</a>
+<a class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm hover:bg-secondary-container transition-colors" href="#">Bichanakandi River</a>
+<a class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm hover:bg-secondary-container transition-colors" href="#">Lawachara Rainforest</a>
+<a class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface text-label-sm font-label-sm hover:bg-secondary-container transition-colors" href="#">Madhabkunda Falls</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- DISTRICT CARDS SECTION -->
+<section class="w-full max-w-[1320px] mx-auto px-margin-mobile lg:px-margin py-space-2xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs text-tertiary font-label-md text-label-md uppercase tracking-widest font-semibold mb-space-xs">
+<span class="material-symbols-outlined text-[18px]">map</span>
+<span>Regional Topography</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-semibold">
+          Explore Greater Sylhet by District
+        </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+        Four distinct ecosystems: from the crystalline boulder basins of northern borders to the submerged monsoon wetlands of the deep south.
+      </p>
+</div>
+<!-- 4 District Grid with Bespoke Layout Spans -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Sylhet Sadar & Valley -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Jaflong zero point at the Meghalaya border with crystal clear turquoise water cascading over smooth river pebbles beneath rolling green mountains, warm morning sunlight, fine editorial landscape photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcyMwcjUiYCB5c7dbdIlOLJ401qmiNSYlR4GZlFaoCMYm_PYcH2VQwEWfTFSlmhuL_4u-Ks9TZzrMJQOnXNYl349SAETVmRlD9IH0kjxsLgTfSum0PmwRa02RwXAmrQF_EaAcPs3I7esl6CWD7TfTYVXdrk2_EdgnhXvLxSdTsW1EFVwAnL1n-8DTlbLDbbuMPfjKz85wevI1ttnKgJ4IFcteGFhH1KCxjodGqUw"/>
+<span class="absolute top-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-primary">
+            48 Attractions
+          </span>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-space-md left-space-md right-space-md">
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase font-semibold">Surma Valley</span>
+<h3 class="font-headline-md text-headline-md text-surface font-semibold">Sylhet District</h3>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between bg-surface-container-lowest">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            Historic heartland harboring Jaflong's transparent Piyain river, Ratargul Swamp, Lalakhal's emerald water, and holy Shah Jalal Dargah.
+          </p>
+<div class="flex items-center justify-between pt-space-xs text-primary font-label-md text-label-md font-semibold">
+<span>Explore District</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</div>
+</div>
+</div>
+<!-- Sunamganj -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Traditional wooden country boat floating serenely on Tanguar Haor wetland sun-dappled pristine waters with reflections of blue sky and Meghalaya hills on horizon, peaceful atmosphere, high visual fidelity Bangladesh eco-tourism" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJDcXTZdrZFQ-SnTQnc4uBi1iAlrGMNjYXlmmexQZHOJaZEBcKokjaeMdTy6th59SwqU8pRPPhbAflnGMB-M799DO1tANdrC53CSb81Kc-bxy5CZOouW3WwsmWeEP1yv02Q8_dZXD5X0mhSqifTzd0sy30w9N3J5ew82-ibz-PX8tIorFPA9x5JHxZmgunMusXuMUe9HDliM7lvXSxFfVzBFtVJ_zuBU_NriBUDg"/>
+<span class="absolute top-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-primary">
+            34 Attractions
+          </span>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-space-md left-space-md right-space-md">
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase font-semibold">Wetland Realm</span>
+<h3 class="font-headline-md text-headline-md text-surface font-semibold">Sunamganj</h3>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between bg-surface-container-lowest">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            RAMSAR sanctuary Tanguar Haor, turquoise Jadukata River, vibrant spring blooms at Shimul Bagan, and the elevated lookout at Barek Tila.
+          </p>
+<div class="flex items-center justify-between pt-space-xs text-primary font-label-md text-label-md font-semibold">
+<span>Explore District</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</div>
+</div>
+</div>
+<!-- Moulvibazar -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Majestic Lawachara rainforest canopy with sunlight filtering through colossal ancient trees and epiphytic ferns, deep tropical green atmosphere, authentic untouched nature photography in Moulvibazar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzYPFN4gMlmPOOu7KxCb1UJwPXtuLivqYqIQYozwBTOCvFCkeKeXtrkWdZ7HH_eEEQ1O_WSkkZ3imslG1z2n7J12EG79vCzZf5kOA3CbupReIxsdOZSPZSkUXR58zFIgpRyMvBPW_aCewNAgGwup6ptOrPYnNhaJBo3vfQp33mEZmgWL2EPkDFm2vrloLtOOgTmcuGR3uV4mu4dExKi0JpVOiDdzqRb-Nn8MCOaw"/>
+<span class="absolute top-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-primary">
+            62 Attractions
+          </span>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-space-md left-space-md right-space-md">
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase font-semibold">Tea Capital</span>
+<h3 class="font-headline-md text-headline-md text-surface font-semibold">Moulvibazar</h3>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between bg-surface-container-lowest">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            Global tea epicenter Sreemangal, endangered Hoolock Gibbon habitats of Lawachara, Madhabkunda cascading falls, and deep jungle Ham Ham.
+          </p>
+<div class="flex items-center justify-between pt-space-xs text-primary font-label-md text-label-md font-semibold">
+<span>Explore District</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</div>
+</div>
+</div>
+<!-- Habiganj -->
+<div class="group relative rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Dense woodland jungle trail inside Rema-Kalenga Wildlife Sanctuary with indigenous bird species perched among bamboo groves, rich moody earth tones, peaceful ecological sanctuary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAlBovCI4wW9Q7LsEjXOv1bgNMawFSMbFGidoOjY7EJnO2qNpUVNujmfLcCZOjs5-9meyzcs1l2ZBWARwr2HTQzg-rdOyUH8_q8opA32koy1KFTMdbBrBl74lv23y84hiC70PtjlUYGbveRckf5Puho8-J_REZ3KoC2QIn_lfCs3FLt4YqfqMT5bNFvrPj5oLlzpth7FmA7Hc_ZsVMxM5OSufdTYOqVpTE73p2eQ"/>
+<span class="absolute top-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-primary">
+            19 Attractions
+          </span>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-space-md left-space-md right-space-md">
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase font-semibold">Forest Biosphere</span>
+<h3 class="font-headline-md text-headline-md text-surface font-semibold">Habiganj</h3>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between bg-surface-container-lowest">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+            Pristine wilderness preserved inside Satchari National Park, Rema-Kalenga Sanctuary, and boutique forest wellness hideaways.
+          </p>
+<div class="flex items-center justify-between pt-space-xs text-primary font-label-md text-label-md font-semibold">
+<span>Explore District</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- POPULAR HANDPICKED DESTINATIONS WITH FILTER PILLS -->
+<section class="w-full bg-surface-container-low py-space-2xl">
+<div class="w-full max-w-[1320px] mx-auto px-margin-mobile lg:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-tertiary-container uppercase tracking-widest font-semibold block mb-space-xs">
+            Handpicked Curations
+          </span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-semibold">
+            Iconic Wonders of Sylhet
+          </h2>
+</div>
+<!-- Filter Pills -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="dest-filter px-space-md py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md font-medium shadow-sm transition-all" type="button">All Sanctuary Points</button>
+<button class="dest-filter px-space-md py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-primary font-label-md text-label-md font-medium transition-all" type="button">Waterfalls</button>
+<button class="dest-filter px-space-md py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-primary font-label-md text-label-md font-medium transition-all" type="button">Tea Gardens</button>
+<button class="dest-filter px-space-md py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-primary font-label-md text-label-md font-medium transition-all" type="button">Swamp Forests</button>
+<button class="dest-filter px-space-md py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-primary font-label-md text-label-md font-medium transition-all" type="button">Haors &amp; Wetlands</button>
+</div>
+</div>
+<!-- Destination Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Card 1: Ratargul -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-60 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Intricate aerial and eye-level shot of wooden dinghy sailing silently through the flooded freshwater swamp trees of Ratargul, emerald green waters mirroring dense submerged canopy, soft golden hour lighting, eco adventure in Sylhet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbpKyU6v-W7pBfmAv8XIEt9_ejyV9I3ELHjmiiRgVJPCVNc7jCMh0R069NFrhG4YJ04RXFMhf1EimAiWYHORQwH4n6n3iOVyhHul7db-A9kOhQ3blfFGdnnd3V8bjGPkkzbD3gPI2STNJnMPbbfKM5kUJsbToco7vozZmAze89o6y9WcxnD6cOdi0AkVImakKfyMZQDhs1bBdE1tDRYsMByscjhK7sA1ynv4CZiQ"/>
+<span class="absolute top-space-sm left-space-sm bg-primary/90 backdrop-blur-md text-on-primary px-space-sm py-0.5 rounded font-label-sm text-label-sm">
+              Swamp Forest
+            </span>
+<div class="absolute bottom-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded flex items-center gap-1 font-label-sm text-label-sm font-semibold text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[14px]">star</span> 4.9 (1.8k reviews)
+            </div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-space-xs">
+<span>Gowainghat, Sylhet</span>
+<span class="font-semibold text-primary">Best: Monsoon (Jul–Oct)</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">
+                Ratargul Freshwater Swamp Forest
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                Bangladesh's only freshwater swamp forest. Navigate submerged Koroch and Millettia tree trunks by human-powered wooden skiffs in total silence.
+              </p>
+</div>
+<div class="pt-space-sm flex items-center justify-between border-t-0 bg-surface-container-low -mx-space-md -mb-space-md px-space-md py-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">Boat Permit &amp; Entry</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">৳150 <span class="text-label-sm text-secondary font-normal">/ person</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors" type="button">
+                View Details
+              </button>
+</div>
+</div>
+</div>
+<!-- Card 2: Tanguar Haor -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-60 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Breathtaking panoramic sunset over Tanguar Haor wetland with vibrant orange and purple sky reflected in endless calm water, luxury eco-houseboats moored in the distance, high aesthetic travel monograph" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtMGvL8KnsJnkKLmhxykLpoJAffTgGx6MtWpVRxzCuIDQoG5OD_3BGD09qTbLn4glRp-slbsXQrdGl6bn24xubdJN2Vrdk8McNZvzRt2l2vDOcUBjVsmCZgLPe0qAEfI2O-OIh1yHNZhWnDdZfHDfWl8IlLUSEZhpwRx68dFnAVP6lTOhWNozpEGm2nDyksKzZ35OTGeOzZsNIuERKJtgv7WV7fKX0WWTQYiK9Mg"/>
+<span class="absolute top-space-sm left-space-sm bg-primary/90 backdrop-blur-md text-on-primary px-space-sm py-0.5 rounded font-label-sm text-label-sm">
+              RAMSAR Wetland
+            </span>
+<div class="absolute bottom-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded flex items-center gap-1 font-label-sm text-label-sm font-semibold text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[14px]">star</span> 5.0 (2.4k reviews)
+            </div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-space-xs">
+<span>Tahirpur, Sunamganj</span>
+<span class="font-semibold text-primary">Best: Monsoon &amp; Winter</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">
+                Tanguar Haor Wetland Sanctuary
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                100 sq km RAMSAR site under Meghalaya's shadow. Winter haven for 200+ migratory bird species and magical monsoon stargazing aboard eco-houseboats.
+              </p>
+</div>
+<div class="pt-space-sm flex items-center justify-between border-t-0 bg-surface-container-low -mx-space-md -mb-space-md px-space-md py-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">Sanctuary Pass</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">৳200 <span class="text-label-sm text-secondary font-normal">/ visitor</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors" type="button">
+                View Details
+              </button>
+</div>
+</div>
+</div>
+<!-- Card 3: Bichanakandi -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-60 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Spectacular river basin at Bichanakandi where mountain streams rush over crystalline limestone rocks and multi-layered clouds hang on green mountain peaks, pure refreshing water, pristine Sylhet frontier" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFZNXPsl0KWwhof0gv4VIZUJNpqrWl-bKQ9AiP0jEqycLRqiyXIYcO1sJbkPSfm1qQTJE0kVx5SGAMGiCGa9zek76h9ijfrqn_CX8v4C3Gw_zJlkT9CLWlaCze4R6ul4f3cuGHBbH7W8OIQsWOqJ9tDA52Sintg56fZWnGzVX8D01RUsSk2eCgdrADzO7UK3O4Nk_vow8qd1FbnJHj9ASQMOH1kFspKlFOgZa6Tw"/>
+<span class="absolute top-space-sm left-space-sm bg-primary/90 backdrop-blur-md text-on-primary px-space-sm py-0.5 rounded font-label-sm text-label-sm">
+              Stone River &amp; Fall
+            </span>
+<div class="absolute bottom-space-sm right-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded flex items-center gap-1 font-label-sm text-label-sm font-semibold text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-[14px]">star</span> 4.8 (950 reviews)
+            </div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm mb-space-xs">
+<span>Rustompur, Sylhet</span>
+<span class="font-semibold text-primary">Best: Monsoon (Jun–Sep)</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">
+                Bichanakandi River Gorge
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-md">
+                Where mountain springs meet the plains. Stepping stones layered across rushing turquoise streams, wrapped by towering sub-Himalayan cliffs.
+              </p>
+</div>
+<div class="pt-space-sm flex items-center justify-between border-t-0 bg-surface-container-low -mx-space-md -mb-space-md px-space-md py-space-sm">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">Community Eco-Fee</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">৳50 <span class="text-label-sm text-secondary font-normal">/ person</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container transition-colors" type="button">
+                View Details
+              </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CURATED LUXURY ECO-RESORTS & TEA BUNGALOWS -->
+<section class="w-full max-w-[1320px] mx-auto px-margin-mobile lg:px-margin py-space-2xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs text-tertiary font-label-md text-label-md uppercase tracking-widest font-semibold mb-space-xs">
+<span class="material-symbols-outlined text-[18px]">bed</span>
+<span>Sanctuaries of Rest</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-semibold">
+          Curated Luxury Eco-Resorts &amp; Tea Bungalows
+        </h2>
+</div>
+<a class="inline-flex items-center gap-space-xs text-primary font-label-lg text-label-lg font-semibold hover:underline" href="#">
+<span>View all 42 registered boutique stays</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Editorial Stays Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg">
+<!-- Stay 1: Dusai Resort & Spa -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Architecturally stunning thatched luxury villa nestled inside lush hillside tea gardens at Dusai Resort Moulvibazar, private infinity pool overlooking green mist, refined tactile eco-luxury" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAryv7w4x75SKdIaWfTxZKn0fCrw-MbyZgf_Bm2tYYrTcA7xz1gHvwUlKfMtQjJ5ed_icZj6xq1zsp_-ntsfDfo62R5GpbVF2cDLNfM7I24NbcmBX-XM3gIangIUZYpM7m5T06xrJZnG6lD0rnasNNPfaKtyMguFkfpvser3DFgY4N8uLi0cpm16dkbzvhEUCPzu5B6Hal2GHtoiou_JpdpMDvbVz76_9DU3VSIiQ"/>
+<span class="absolute top-space-sm left-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-primary">
+            Moulvibazar
+          </span>
+<div class="absolute bottom-space-sm right-space-sm bg-surface-container-lowest/90 px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-tertiary-container flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">star</span> 4.9 (520)
+          </div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">
+              Dusai Resort &amp; Spa
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+              Sreemangal Road, Moulvibazar
+            </p>
+<div class="flex flex-wrap gap-1 mb-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Private Pool</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Forest View</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Organic Spa</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t-0">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">From</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">৳18,500 <span class="font-normal text-secondary text-label-sm">/ night</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-tertiary-container text-on-tertiary font-label-md text-label-md font-semibold hover:bg-tertiary transition-colors" type="button">
+              Reserve
+            </button>
+</div>
+</div>
+</div>
+<!-- Stay 2: Grand Sultan -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Grand Sultan Tea Resort grand architectural facade illuminated at twilight amidst sprawling tea plantation in Sreemangal, warm amber lights reflecting on shimmering lagoon pools" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4-4iyfYQnymBLyK9owZqSyS6SlZCfQbJptSdNPtpKPVuKBpkSf7DqBy-gIy9GPZH2XZkee-M-YtyAh5lv2Z9aEMzgix2EqD5pYy6pGRJgnxVXx2GQdBkGxibFoyvuJv8m2k7JuB4c22XdT6_LJH2XRPrUIMZy7F8MbGHDY4s8IDKyriWMT8-li_b8XrGabpAJHtP9W1IJLNRT82caoQ_QLacs_cd_W18d3KX3Zg"/>
+<span class="absolute top-space-sm left-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-primary">
+            Sreemangal
+          </span>
+<div class="absolute bottom-space-sm right-space-sm bg-surface-container-lowest/90 px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-tertiary-container flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">star</span> 4.8 (890)
+          </div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">
+              Grand Sultan Tea Resort
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+              Radhanagar, Sreemangal
+            </p>
+<div class="flex flex-wrap gap-1 mb-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Golf Range</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Tea Tasting</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">3 Pools</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t-0">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">From</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">৳14,200 <span class="font-normal text-secondary text-label-sm">/ night</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-tertiary-container text-on-tertiary font-label-md text-label-md font-semibold hover:bg-tertiary transition-colors" type="button">
+              Reserve
+            </button>
+</div>
+</div>
+</div>
+<!-- Stay 3: Nazimgarh Wilderness Resort -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="Nazimgarh Wilderness Resort wooden cottages elevated on timber stilts over Lalakhal river surrounded by dense subtropical jungle trees, misty emerald water, serene atmospheric quietude" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcEH5IKz4x8WUjDEwpAbNM3QYUtknZoELzK3mgr90Qq4Y13OTIydVOFuenHViMWWBt7bAbrz10auii1Ohu4qiaij6tDl5LNu0i6pyRp1KuXjyiJT_hra7IZ_3LBDWIWw2EqObfgAKXy8T5SFrM6EPjmzRwP52HAXXzCeACrKPnJwwYhFgRY4C-TiC_msbKGrvfZrI-XqmznJr8xLMZ3_uGnx9ZBeaSkf1KkpJ71g"/>
+<span class="absolute top-space-sm left-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-primary">
+            Lalakhal, Jaintiapur
+          </span>
+<div class="absolute bottom-space-sm right-space-sm bg-surface-container-lowest/90 px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-tertiary-container flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">star</span> 4.7 (410)
+          </div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">
+              Nazimgarh Wilderness
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+              Lalakhal, Sylhet
+            </p>
+<div class="flex flex-wrap gap-1 mb-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">River Cruises</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Treehouse Suite</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Kayaking</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t-0">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">From</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">৳11,000 <span class="font-normal text-secondary text-label-sm">/ night</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-tertiary-container text-on-tertiary font-label-md text-label-md font-semibold hover:bg-tertiary transition-colors" type="button">
+              Reserve
+            </button>
+</div>
+</div>
+</div>
+<!-- Stay 4: The Palace Luxury Resort -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-56 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" data-alt="The Palace Luxury Resort sprawling modernist eco-villas set across multiple green hillocks in Bahubal Habiganj, scenic forest canopy bridges, upscale eco resort" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3SoX5tQ2vSi6kXCO5_3C2jluAHErIyxiQqvtIr95YYMwt04iA92Koe5B_2tICSXh2_VzqLp6tEUhO9G_kHQDVYVk7KBf1LjWYJfJJqCvHmBNIhpp_yK13eM5vBxxsrjH_IVZrMSH1fcZzb2f28voniCU0vHL0ODNR4OscoTPZUAsh2Dz4o2XThDUB-bx9JuevG1_9TYul7MRT2hVjBRRJIDp-CxVu8l--ITYz1g"/>
+<span class="absolute top-space-sm left-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-primary">
+            Habiganj
+          </span>
+<div class="absolute bottom-space-sm right-space-sm bg-surface-container-lowest/90 px-space-sm py-0.5 rounded font-label-sm text-label-sm font-semibold text-tertiary-container flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">star</span> 4.9 (730)
+          </div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">
+              The Palace Luxury Resort
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+              Putijuri, Bahubal, Habiganj
+            </p>
+<div class="flex flex-wrap gap-1 mb-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Helipad</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Spa Sanctuary</span>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-label-sm font-label-sm">Hill Trails</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t-0">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">From</span>
+<span class="font-label-lg text-label-lg font-bold text-primary">৳22,000 <span class="font-normal text-secondary text-label-sm">/ night</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-tertiary-container text-on-tertiary font-label-md text-label-md font-semibold hover:bg-tertiary transition-colors" type="button">
+              Reserve
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- INTERACTIVE AI TRIP PLANNER TEASER BANNER -->
+<section class="w-full max-w-[1320px] mx-auto px-margin-mobile lg:px-margin py-space-xl">
+<div class="relative rounded-2xl overflow-hidden bg-primary p-space-lg lg:p-space-2xl text-on-primary shadow-xl">
+<!-- Decorative Organic Radial Background Glow -->
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-primary-container blur-3xl opacity-60"></div>
+<div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-tertiary-container blur-3xl opacity-40"></div>
+<div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+<!-- Text & Sliders -->
+<div class="lg:col-span-7 flex flex-col">
+<div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface/10 backdrop-blur-md w-max mb-space-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed font-semibold tracking-wider uppercase">Algorithmic Travel Curation</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-surface font-semibold mb-space-sm leading-tight">
+            Plan Your Bespoke Sylhet Journey in 30 Seconds with AI
+          </h2>
+<p class="font-body-md text-body-md text-primary-fixed-dim max-w-xl mb-space-xl">
+            Choose your tempo, budget tier, and thematic interests. SylTour's neural engine maps optimal ferry connections, guide schedules, and verified eco-stays.
+          </p>
+<!-- Interactive Simulator Controls -->
+<div class="bg-surface-container-lowest/10 backdrop-blur-md p-space-md rounded-xl flex flex-col gap-space-md">
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-label-md text-surface font-medium">Trip Duration</span>
+<span class="font-label-sm text-label-sm text-tertiary-fixed font-bold" id="duration-val">3 Days / 2 Nights</span>
+</div>
+<input class="w-full accent-tertiary-fixed cursor-pointer h-1.5 bg-surface/20 rounded-lg" id="duration-slider" max="7" min="1" type="range" value="3"/>
+</div>
+<div class="flex flex-wrap gap-space-xs pt-1">
+<span class="font-label-sm text-label-sm text-surface/80 mr-1 flex items-center">Focus:</span>
+<button class="px-2.5 py-1 rounded-md text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed font-semibold" type="button">Tea &amp; Monasteries</button>
+<button class="px-2.5 py-1 rounded-md text-label-sm font-label-sm bg-surface/10 text-surface hover:bg-surface/20 transition-colors" type="button">Haor Houseboat</button>
+<button class="px-2.5 py-1 rounded-md text-label-sm font-label-sm bg-surface/10 text-surface hover:bg-surface/20 transition-colors" type="button">Rainforest Gibbon Trek</button>
+<button class="px-2.5 py-1 rounded-md text-label-sm font-label-sm bg-surface/10 text-surface hover:bg-surface/20 transition-colors" type="button">Shatkora Food Trail</button>
+</div>
+</div>
+</div>
+<!-- AI Preview Card Output -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg text-on-surface shadow-lg flex flex-col">
+<div class="flex items-center justify-between pb-space-sm border-b-0 mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">route</span>
+<span class="font-label-md text-label-md font-semibold text-primary">Simulated Eco-Itinerary</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-semibold">Ready</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold mb-space-xs">
+              "The Emerald Monoliths &amp; Deep Swamp"
+            </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Day 1: Ratargul silent rowboat trek. Day 2: Lalakhal turquoise kayak &amp; tea plantation walk. Day 3: Jaflong zero point boulder basin.
+            </p>
+<div class="bg-surface-container-low p-space-sm rounded-lg mb-space-md flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">Estimated Cost (2 Persons)</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">৳14,500</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">All transfers + eco guides</span>
+</div>
+<button class="w-full py-space-sm bg-primary hover:bg-primary-container text-on-primary rounded font-label-md text-label-md font-semibold text-center transition-all flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed">auto_awesome</span>
+<span>Launch Full AI Itinerary Planner</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CERTIFIED SYLHETI LOCAL TOUR GUIDES -->
+<section class="w-full bg-surface-container-low py-space-2xl">
+<div class="w-full max-w-[1320px] mx-auto px-margin-mobile lg:px-margin">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs text-tertiary font-label-md text-label-md uppercase tracking-widest font-semibold mb-space-xs">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Ancestral Knowledge</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-semibold">
+            Certified Sylheti Local Tour Guides
+          </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Explore alongside government-licensed naturalist guides deeply rooted in the folklore, birding habits, and indigenous dialects of the region.
+        </p>
+</div>
+<!-- Guides 3-Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Guide 1: Bappi -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start gap-space-md mb-space-md">
+<img class="w-20 h-20 rounded-full object-cover shrink-0" data-alt="Close up portrait of an experienced smiling Bangladeshi wildlife eco-guide wearing a naturalist safari hat and binoculars against blurred green Lawachara forest backdrop, warm authentic expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4bp_bMa_YWBCvXJmzKswkPN16IfU2oMSVoLdBWMZfuBX-tVAB1kSjkoIEzt5U8wulPADMt8FFyt15ySYSd9GVOd_jTYSjns2YuYHZZEjt4Kf00JeDkeZEkwkqobfOZQslPP8qpx6kDifMXgY1gJS5Oxq0I8apt9tpYGTFhW20qPgZMigvezeghnzHseoqkY9M7nuOhnG3js2GzSXbQ2O7E4zuODCqY_yA9QmdqQ"/>
+<div class="min-w-0">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold bg-primary-fixed px-2 py-0.5 rounded mb-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> SylTour Verified
+                </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">
+                  Tanvir 'Bappi' Ahmed
+                </h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Forest Naturalist &amp; Birding Specialist</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              12 years leading silent bird-spotting expeditions inside Lawachara and Satchari. Certified by Bangladesh Tourism Board in wilderness safety.
+            </p>
+<div class="flex flex-col gap-1 mb-space-md text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between">
+<span>Languages:</span>
+<span class="font-semibold text-on-surface">Sylheti, Bengali, English</span>
+</div>
+<div class="flex justify-between">
+<span>Specialization:</span>
+<span class="font-semibold text-on-surface">Rainforests &amp; Gibbons</span>
+</div>
+<div class="flex justify-between">
+<span>Guest Rating:</span>
+<span class="font-semibold text-primary flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px] text-tertiary">star</span> 5.0 (214 tours)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">Full Day Rate</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">৳2,500 <span class="text-label-sm text-secondary font-normal">/ day</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-colors" type="button">
+              Book Guide
+            </button>
+</div>
+</div>
+<!-- Guide 2: Joya Khasi -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start gap-space-md mb-space-md">
+<img class="w-20 h-20 rounded-full object-cover shrink-0" data-alt="Portrait of an indigenous Khasi female cultural guide in Jaflong with traditional colorful handwoven attire standing by betel leaf betel nut forest groves, bright warm smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2KRHpi_o6juRvLkd0hUPPr_78HKwr7cr8wGvBHRJBvOsDkqmJ3gB5n571jmlezX59bbThgKyBJbicyvJ3WwXMgLH5oSVjEv6aLiePQEblx-A8Rt0_VwWl0voDT5_xNq-UlrLo3aIUmONee54_gpFAhT-G9lgtTEfDDxMBxKrGXLsx0yo5XTLouHKq1K2pvCewONxXEan3QQo3FZelKqP6jvIGx9zcTGQJClelTg"/>
+<div class="min-w-0">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold bg-primary-fixed px-2 py-0.5 rounded mb-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> SylTour Verified
+                </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">
+                  Joya Rumnong (Khasi Punji)
+                </h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Indigenous Culture &amp; Heritage</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Born and raised in Sangrampunji, Jaflong. Expert on Khasi matrilineal customs, betel leaf cultivation traditions, and border stone geology.
+            </p>
+<div class="flex flex-col gap-1 mb-space-md text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between">
+<span>Languages:</span>
+<span class="font-semibold text-on-surface">Khasi, Sylheti, Bengali, English</span>
+</div>
+<div class="flex justify-between">
+<span>Specialization:</span>
+<span class="font-semibold text-on-surface">Khasi Punji &amp; Stone River</span>
+</div>
+<div class="flex justify-between">
+<span>Guest Rating:</span>
+<span class="font-semibold text-primary flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px] text-tertiary">star</span> 4.9 (178 tours)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">Full Day Rate</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">৳2,800 <span class="text-label-sm text-secondary font-normal">/ day</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-colors" type="button">
+              Book Guide
+            </button>
+</div>
+</div>
+<!-- Guide 3: Mizan Haor Pilot -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-start gap-space-md mb-space-md">
+<img class="w-20 h-20 rounded-full object-cover shrink-0" data-alt="Portrait of a seasoned middle-aged Sunamganj haor boatman and licensed guide with weathered wise eyes and cotton gamcha scarf overlooking Tanguar Haor waters at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuHWaiNzIlE4-HmWf-KPue9zjv2cn3fRRDu1PWEopSvXAU8jI8y-IBS9KTxpxuuFexOhk4HHQQsf5naOt3JX6H7jFXgoxnFETmf8sXk3FsxnZXIZTKzejPhtxYq1akcqF5xZcWnlo0wE5bSqtGNv8Mz8nETOLsfciiGhT8gdMuLRrtHG6Wm654a-HClpgAc4fWVPy_BVmyCSuXP35ZPH_fp5wcziXa7Y67eJqxCg"/>
+<div class="min-w-0">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold bg-primary-fixed px-2 py-0.5 rounded mb-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> SylTour Verified
+                </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">
+                  Master Mizanur Rahman
+                </h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Wetland Navigator &amp; Haor Lore</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Master navigator of Tanguar and Dekhar Haor. Specializes in nocturnal houseboat navigation, watchtower bird migration, and folk music storytelling.
+            </p>
+<div class="flex flex-col gap-1 mb-space-md text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded">
+<div class="flex justify-between">
+<span>Languages:</span>
+<span class="font-semibold text-on-surface">Sylheti, Bengali</span>
+</div>
+<div class="flex justify-between">
+<span>Specialization:</span>
+<span class="font-semibold text-on-surface">Haor Ecosystems &amp; Stargazing</span>
+</div>
+<div class="flex justify-between">
+<span>Guest Rating:</span>
+<span class="font-semibold text-primary flex items-center gap-0.5"><span class="material-symbols-outlined text-[14px] text-tertiary">star</span> 5.0 (310 tours)</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">Full Day Rate</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">৳2,500 <span class="text-label-sm text-secondary font-normal">/ day</span></span>
+</div>
+<button class="px-space-md py-1.5 rounded bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-semibold transition-colors" type="button">
+              Book Guide
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SIGNATURE SYLHETI CULINARY FLAVORS -->
+<section class="w-full max-w-[1320px] mx-auto px-margin-mobile lg:px-margin py-space-2xl">
+<div class="text-center max-w-3xl mx-auto mb-space-xl">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest font-semibold block mb-space-xs">
+        Gastronomic Heritage
+      </span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-semibold mb-space-sm">
+        Signature Sylheti Culinary Flavors
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        From the citrusy tang of indigenous Shatkora fruit to the storied multi-toned layers of Sreemangal tea, savor dishes found nowhere else on earth.
+      </p>
+</div>
+<!-- 4 Culinary Cards Mosaic -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Dish 1: Shatkora Beef -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Authentic traditional Sylheti tender beef curry slow cooked with thick segments of wild Shatkora Citrus macroptera, fragrant dark rich gravy served on brass traditional tableware, culinary editorial" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB76p2Jiwtgai-wpYAYwHnTvbM2urVhZ27zhAwzZNdqh2AI8IlwtSCuUII-W61_45RQBiBkuaXItZ8TkkVCB30lspZ0fo6sKB60KJqIb1CWyeoLeWnvdmnimFK8HoJP9T3KqQVoiH2ZzwPgs3AEb84NEVB0NZTdilEuUHrjjBqfQEaTGq5_pXw3qjaBPtrUNsdvCqSZxfPXddbPxXK5bYUUCIePtzfCsp6bnrKfgw"/>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold uppercase">Heritage Stew</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 mb-space-xs">
+              Beef with Wild Shatkora
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Slow-braised tender beef infused with Citrus macroptera, producing an aromatic, subtly bitter, and deeply savory terroir.
+            </p>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">
+            Recommended: <span class="font-semibold text-on-surface">Pansi Restaurant, Sylhet Sadar</span>
+</div>
+</div>
+</div>
+<!-- Dish 2: Akhni Polao -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Steaming platter of authentic Sylheti Akhni Polao prepared with fragrant Chinigura rice, mutton pieces, whole garam masala and mustard oil garnish, warm inviting foodie photograph" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvWHVJ48FzTNFDqEYxuLEh4rO2Ela7soue_PaaEEtb5ja7_bSel9QYcnoAathloztZ3inY57Dhorw0R8T1rBZGWtUQAvhCv1fVldahjIzoxafBK9NJi8_HijG5C6MrAq3uYXBNNlh4kz1Isybnn7oOEmJwNAiJNcyCocX0uLTReYkFLMrxNvHdVMFWvOsovYFNrqgh3a2hVjEYGb6ffeJ1ls-p6T3NAv_S2umL4w"/>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold uppercase">Celebratory Rice</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 mb-space-xs">
+              Authentic Sylheti Akhni
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              A ceremonial spiced rice pilaf distinct from Biryani, simmered in a dense yakhni broth with cloves, cardamom, and highland mutton.
+            </p>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">
+            Recommended: <span class="font-semibold text-on-surface">Woondal King Kebab, Zindabazar</span>
+</div>
+</div>
+</div>
+<!-- Dish 3: Seven Layer Tea -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Iconic clear glass holding Romesh Ram Gour's famous Seven Layer Tea in Sreemangal displaying perfectly separated density gradients of black tea, green tea, condensed milk, spices" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBlIwnR3AWfYjLijgWus4pEg3fw8aCm1UMU2GoNbx8mQizRpNubezR2fjOZf-WETFfMHy9bLOssw19hDreHmqkOsCYrGwHTX2UXBg8oC6bZeXgUXXE19EHcZkpTI-9lk5i7af8HdNwMY7ar_8hbSQKYTo9bOjsnOYgex-w3ORP_LUmN1LO8xYaWQuXH4x43Hhqv_K5bKnoqD-VAGmUPuuOPs3p7XZpgE3hP-Sipw"/>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold uppercase">Liquid Marvel</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 mb-space-xs">
+              Seven Layer Tea
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Invented by Romesh Ram Gour in Sreemangal. Seven distinctive tea tiers of varying densities, spices, and milk layers in one transparent tumbler.
+            </p>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">
+            Recommended: <span class="font-semibold text-on-surface">Nilkantha Tea Cabin, Sreemangal</span>
+</div>
+</div>
+</div>
+<!-- Dish 4: Haor Boal Curry -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="Fresh caught Tanguar Haor freshwater Boal fish curry cooked with mustard greens, green chilies, and turmeric in traditional iron karahi pan, vibrant Bangladeshi regional cuisine" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzbw2CnMg-MpJX2UaPabVzvDI0qxVA_T4rdgAIwb54bgQ5YN_4Zab4puSLVlmNYiA2ZdQGaNB1na-SdVlkFkNltiqe_0hwVqgQl4prjDh2wYylSwlXEVOQnjT02jHbWI1z_HOLiqGXesMcmY2wltaKNL_KMkr9Sh25bx2zxTzjpl6Ks9vwMCq-T0UWyQxyMHJpihpc-jcNjGKvXtaJMOLCY0BIN0884_PgzPmyPg"/>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold uppercase">Haor Freshwater</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1 mb-space-xs">
+              Fresh Boal &amp; Chitol Curry
+            </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+              Wild freshwater fish harvested directly from Sunamganj haor basins, cooked with river herbs, whole green chilies, and light mustard oil.
+            </p>
+</div>
+<div class="font-label-sm text-label-sm text-secondary">
+            Recommended: <span class="font-semibold text-on-surface">Pach Bhai Restaurant, Sylhet</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TRAVELER STORIES & PROOF METRICS -->
+<section class="w-full bg-surface-container-low py-space-2xl">
+<div class="w-full max-w-[1320px] mx-auto px-margin-mobile lg:px-margin">
+<!-- Trust Metrics Bar -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-md pb-space-2xl">
+<div class="flex flex-col items-center text-center p-space-md bg-surface-container-lowest rounded-xl shadow-sm">
+<span class="font-headline-xl text-headline-xl text-primary font-bold">45,000+</span>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">Conscious Explorers Guided</span>
+</div>
+<div class="flex flex-col items-center text-center p-space-md bg-surface-container-lowest rounded-xl shadow-sm">
+<span class="font-headline-xl text-headline-xl text-primary font-bold">100%</span>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">Certified Eco-Licensed Guides</span>
+</div>
+<div class="flex flex-col items-center text-center p-space-md bg-surface-container-lowest rounded-xl shadow-sm">
+<span class="font-headline-xl text-headline-xl text-primary font-bold">42</span>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">Verified Boutique Tea Estates</span>
+</div>
+<div class="flex flex-col items-center text-center p-space-md bg-surface-container-lowest rounded-xl shadow-sm">
+<span class="font-headline-xl text-headline-xl text-primary font-bold">24/7</span>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">Sylhet On-Ground Assistance</span>
+</div>
+</div>
+<!-- Testimonials Header -->
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest font-semibold block mb-space-xs">
+          Voices of the Valley
+        </span>
+<h2 class="font-headline-xl text-headline-xl text-on-surface font-semibold">
+          Unfiltered Traveler Experiences
+        </h2>
+</div>
+<!-- 3 Testimonial Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Review 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-tertiary mb-space-md">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic mb-space-lg">
+              "Gliding through Ratargul on an early morning wooden boat with our SylTour guide Tanvir was transcendent. He pointed out serpent eagles we never would have spotted. Zero diesel engine noise—just true ecological respect."
+            </p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Editorial portrait of traveler Elena Rostova smiling gently in casual outdoor linen clothing with tea leaves in background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPMhWqwNKrTOkL_6jh3hnjtr3RGrGH8OPHPZKM2XY6Zmy_dnRrofnnKk03knXSMDWEU8-URCDO1_aC7OzNf-Z2B9KWt_AkyABwrEAdFGz3e5qqfAG23XrGQkkMf_pi33B8XNENVLL9dyreK7GtwqHr7MSq4oWfqASwk09cueAkA9DJvUkAUuYzEIajD9RYSkx2JSq2dvX7W1mWbV1XxxamOsOn7s8m1mdfAscq5g"/>
+<div>
+<h4 class="font-label-md text-label-md font-semibold text-on-surface">Elena Rostova</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Solo Traveler, Berlin</span>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-tertiary mb-space-md">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic mb-space-lg">
+              "We chartered a sustainable houseboat through SylTour on Tanguar Haor for 2 nights. Freshly cooked haor fish, moonlit swims at Shimul Bagan, and the Meghalaya mountain silhouette was completely mesmerizing."
+            </p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of an urban Bangladeshi professional couple smiling outdoors on a sun deck overlooking calm haor waters" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVBF1U5dSmFvhuftqak8C2U2-_duxzCejMQ_IemM8YIkiZLhePncSQDfO_SQbHG-rJlFGiIhxCSrkcOrzOTxiCcMTLMacfEqqe00bMk_fyRhr1xduGGHo0JxggGKRjryISATKPyYDPnvzNVgCQynCLVclUuiY7Z3GY3hh2ngBgJlaahyQ-9R2H1Q52CwmfM91MH15ER0yik5DSKII5cszs15n4lsQR9Qps5Juzrg"/>
+<div>
+<h4 class="font-label-md text-label-md font-semibold text-on-surface">Asif &amp; Nadia Karim</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Architects, Dhaka</span>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-tertiary mb-space-md">
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+<span class="material-symbols-outlined text-[18px]">star</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic mb-space-lg">
+              "The AI trip planner generated a 4-day Moulvibazar route that avoided all the overcrowded commercial spots. Staying at a 100-year-old British tea planter's bungalow while sipping fresh first-flush tea was unforgettable."
+            </p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-sm">
+<img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of a young documentary photographer with vintage camera strapped over shoulder standing in misty Sreemangal tea plantation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4BLZr2L9YAziHWvM8BVra5J1k3sJCx47G00-U8dce38HxfrSUqTO0idZYeZ3_m04uqru61OsYOtkjTYP8WZpQN-A1CVxhZxIKI9JIRaLJ4PY2stkoyjgePFzKXGfHRssBWRahLMYbiIjQnKNbUHBjUqVuRi3VpmTlaHgtekNN5YR-_hR7PgXozhDW6IEK5pHIdyaXal2ABuZigqV3ltfvVBWe6iFQ_kkOnw0UPA"/>
+<div>
+<h4 class="font-label-md text-label-md font-semibold text-on-surface">Julian Thorne</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Travel Writer, London</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- COMMUNITY & TEA LEAF DISPATCH BANNER -->
+<section class="w-full max-w-[1320px] mx-auto px-margin-mobile lg:px-margin py-space-2xl">
+<div class="rounded-2xl bg-surface-container p-space-lg lg:p-space-2xl flex flex-col lg:flex-row items-center justify-between gap-space-xl">
+<div class="max-w-xl">
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-widest font-semibold block mb-space-xs">
+          Conservation Through Travel
+        </span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface font-semibold mb-space-sm">
+          Keep Sylhet Verdant, Clean &amp; Unbroken
+        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Every booking contributes 1% to the preservation of Tanguar Haor wetland flora and indigenous Khasi youth education funds. Zero plastic waste trails guaranteed on all certified tours.
+        </p>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-space-sm w-full lg:w-auto shrink-0">
+<a class="w-full sm:w-auto px-space-xl py-space-sm bg-primary hover:bg-primary-container text-on-primary rounded-lg font-label-lg text-label-lg font-semibold text-center transition-colors shadow-md" href="#">
+          Explore All Destinations
+        </a>
+<a class="w-full sm:w-auto px-space-lg py-space-sm bg-surface-container-lowest text-primary hover:bg-surface-container-high rounded-lg font-label-lg text-label-lg font-semibold text-center transition-colors" href="#">
+          Read Eco-Charter
+        </a>
+</div>
+</div>
+</section>
+</div>
+<!-- CLIENT INTERACTIONS JAVASCRIPT -->
+<script>
+  // Tab switching interaction for the Floating Search Terminal
+  document.querySelectorAll('#search-tabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('#search-tabs .tab-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary', 'font-semibold', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+      });
+      this.classList.remove('text-on-surface-variant');
+      this.classList.add('bg-primary', 'text-on-primary', 'font-semibold', 'shadow-sm');
+    });
+  });
+
+  // Filter pills interaction for Popular Handpicked Destinations
+  document.querySelectorAll('.dest-filter').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.dest-filter').forEach(p => {
+        p.classList.remove('bg-primary', 'text-on-primary');
+        p.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+      });
+      this.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+      this.classList.add('bg-primary', 'text-on-primary');
+    });
+  });
+
+  // Slider interactive readout for AI Trip Planner Banner
+  const slider = document.getElementById('duration-slider');
+  const durationVal = document.getElementById('duration-val');
+  if (slider && durationVal) {
+    slider.addEventListener('input', function(e) {
+      const days = parseInt(e.target.value);
+      const nights = Math.max(1, days - 1);
+      durationVal.textContent = `${days} Days / ${nights} Nights`;
+    });
+  }
+</script></main><footer class="w-full bg-primary text-on-primary"><div class="w-full px-margin-mobile lg:px-margin py-space-2xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-xl pb-space-2xl"><div class="lg:col-span-4 flex flex-col gap-space-md"><div class="flex items-center gap-space-md"><img alt="SylTour Brand Logo" class="h-8 w-auto object-contain brightness-0 invert" src="https://lh3.googleusercontent.com/aida/ALJJyrAab_T6YaYciH941q4mBvEPl-K190y7n0CNSG9DMITotcE9TRpnzgem9NAwguHCQKC--oODxWc3VPlzzLlpRtRcS1PcU2SajUsZjKemMtaMU0A8YK4cTugwhGJkyRqijz7QfuiRt6uIQzBKbPcB2cyBYN6XyW68XkmzzTWgczv2YJTZy4IvVBw7JOlAkkOEmHPgga3xdw_I6smV0l60KY1arlxHN6wbHJHnwWb7ZHc"/><span class="font-headline-md text-headline-md text-surface">SylTour</span></div><p class="font-body-md text-body-md text-primary-fixed-dim max-w-sm">A dedicated editorial eco-tourism platform championing the verdant tea estates, tranquil haor wetlands, rainforest reserves, and diverse ethnic heritage of Greater Sylhet.</p><div class="flex flex-col gap-space-xs mt-space-sm"><span class="font-label-sm text-label-sm text-tertiary-fixed uppercase tracking-wider">24/7 Tourist Concierge Helpline</span><a class="font-headline-sm text-headline-sm text-surface hover:text-primary-fixed transition-colors flex items-center gap-space-xs" href="tel:+8801700795868"><span class="material-symbols-outlined text-[20px]">support_agent</span>+880 1700-SYLTOUR</a></div></div><div class="lg:col-span-3 flex flex-col gap-space-sm"><span class="font-label-lg text-label-lg text-surface font-semibold tracking-wider uppercase mb-space-xs">Sylhet Districts Guide</span><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-primary-fixed-dim"><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-tertiary-fixed">spa</span>Sylhet Sadar &amp; Surma Valley</li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-tertiary-fixed">water</span>Sunamganj &amp; Tanguar Haor</li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-tertiary-fixed">forest</span>Moulvibazar &amp; Sreemangal</li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-tertiary-fixed">landscape</span>Habiganj &amp; Rema-Kalenga</li></ul></div><div class="lg:col-span-2 flex flex-col gap-space-sm"><span class="font-label-lg text-label-lg text-surface font-semibold tracking-wider uppercase mb-space-xs">Platform Discovery</span><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-primary-fixed-dim"><li><a class="hover:text-surface transition-colors" href="#">Destinations</a></li><li><a class="hover:text-surface transition-colors" href="#">Hotels &amp; Bungalows</a></li><li><a class="hover:text-surface transition-colors" href="#">Licensed Guides</a></li><li><a class="hover:text-surface transition-colors" href="#">Sylheti Cuisine</a></li><li><a class="hover:text-surface transition-colors" href="#">AI Trip Planner</a></li><li><a class="hover:text-surface transition-colors" href="#">Host Your Property</a></li><li><a class="hover:text-surface transition-colors" href="#">Guide Registry</a></li></ul></div><div class="lg:col-span-3 flex flex-col gap-space-md"><span class="font-label-lg text-label-lg text-surface font-semibold tracking-wider uppercase">Tea Leaf Chronicle</span><p class="font-body-sm text-body-sm text-primary-fixed-dim">Subscribe to our bi-weekly journal on rainforest expeditions, boutique tea stays, and conservation initiatives.</p><form class="flex flex-col gap-space-xs" onsubmit="return false;"><div class="flex items-center bg-surface-container-lowest rounded-lg p-space-xs"><input aria-label="Email address" class="w-full bg-transparent px-space-sm py-space-xs font-body-sm text-body-sm text-on-surface focus:outline-none placeholder:text-outline" placeholder="Your email address" type="email"/><button class="bg-tertiary-container hover:bg-tertiary text-on-tertiary px-space-md py-space-xs rounded-lg font-label-md text-label-md transition-colors shrink-0" type="submit">Join</button></div><span class="font-label-sm text-label-sm text-primary-fixed-dim">Low-carbon tourism pledge. Zero spam.</span></form></div></div><div class="pt-space-xl flex flex-col md:flex-row items-center justify-between gap-space-md"><p class="font-body-sm text-body-sm text-primary-fixed-dim text-center md:text-left">SylTour honors the ancestral stewardship of the Khasi, Manipuri, and Garo indigenous communities. We commit 1% of tour proceeds to wetland ecosystem protection and rural education.</p><div class="flex items-center gap-space-lg font-label-md text-label-md text-primary-fixed-dim shrink-0"><a class="hover:text-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-surface transition-colors" href="#">Terms of Service</a><a class="hover:text-surface transition-colors" href="#">Eco-Charter</a></div></div></div></footer></body></html>

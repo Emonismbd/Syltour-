@@ -1,0 +1,699 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Shared Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isEmailVerified() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'hmemonef2003@gmail.com'
+      );
+    }
+
+    function isApprovedPartner(requiredRole) {
+      return isEmailVerified()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == requiredRole
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.approvalStatus == 'approved';
+    }
+
+    function isValidDistrict(d) {
+      return d in ['Sylhet', 'Sunamganj', 'Moulvibazar', 'Habiganj'];
+    }
+
+    function isSafeImageUrl(url, maxLen) {
+      return url is string
+        && url.size() >= 1
+        && url.size() <= maxLen
+        && (
+          url.matches('^https?://.*') ||
+          url.matches('^/.*') ||
+          url.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$')
+        );
+    }
+
+    function isSafeOptionalImageUrl(url, maxLen) {
+      return url is string && (url == '' || isSafeImageUrl(url, maxLen));
+    }
+
+    // 3. Validation Blueprints
+    function isValidUserDoc(data, userId) {
+      return data.keys().hasAll([
+        'uid', 'fullName', 'email', 'phone', 'avatar', 'role', 'approvalStatus', 'authProvider', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'fullName', 'email', 'phone', 'avatar', 'role', 'approvalStatus', 'authProvider', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == userId
+      && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+      && data.phone is string && data.phone.size() <= 32
+      && data.avatar is string && data.avatar.size() <= 512
+      && data.role in ['tourist', 'hotel_manager', 'tour_guide', 'admin']
+      && data.approvalStatus in ['approved', 'pending', 'rejected']
+      && data.authProvider in ['password', 'google']
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidWishlistDoc(data, itemId, userId) {
+      return data.keys().hasAll(['itemId', 'itemType', 'userId', 'createdAt'])
+        && data.keys().hasOnly(['itemId', 'itemType', 'userId', 'createdAt'])
+        && isValidId(data.itemId)
+        && data.itemId == itemId
+        && data.itemType in ['destination', 'hotel']
+        && isValidId(data.userId)
+        && data.userId == userId
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSavedTripDoc(data, tripId, userId) {
+      return data.keys().hasAll([
+        'id', 'userId', 'title', 'summary', 'travelersLabel', 'totalCostBdt', 'perPersonBdt', 'transitKm', 'haorWaterKm', 'breakdown', 'days', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'userId', 'title', 'summary', 'travelersLabel', 'totalCostBdt', 'perPersonBdt', 'transitKm', 'haorWaterKm', 'breakdown', 'days', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id)
+      && data.id == tripId
+      && isValidId(data.userId)
+      && data.userId == userId
+      && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+      && data.summary is string && data.summary.size() >= 2 && data.summary.size() <= 1500
+      && data.travelersLabel is string && data.travelersLabel.size() >= 1 && data.travelersLabel.size() <= 120
+      && data.totalCostBdt is number && data.totalCostBdt >= 0 && data.totalCostBdt <= 10000000
+      && data.perPersonBdt is number && data.perPersonBdt >= 0 && data.perPersonBdt <= 10000000
+      && data.transitKm is number && data.transitKm >= 0 && data.transitKm <= 10000
+      && data.haorWaterKm is number && data.haorWaterKm >= 0 && data.haorWaterKm <= 10000
+      && data.breakdown is map
+      && data.days is list && data.days.size() >= 1 && data.days.size() <= 10 && data.days[0] is map
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidDestinationDoc(data, destId) {
+      return data.keys().hasAll([
+        'id', 'name', 'district', 'upazila', 'categoryLabel', 'biome', 'seasonTag', 'bestSeason',
+        'duration', 'entryFeeBdt', 'rating', 'reviewCount', 'description', 'highlights', 'image',
+        'alt', 'verified', 'ecoCertified', 'hiddenGem', 'mapX', 'mapY', 'isHouseboatSlip', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'name', 'district', 'upazila', 'categoryLabel', 'biome', 'seasonTag', 'bestSeason',
+        'duration', 'entryFeeBdt', 'rating', 'reviewCount', 'description', 'highlights', 'image',
+        'alt', 'verified', 'ecoCertified', 'hiddenGem', 'mapX', 'mapY', 'isHouseboatSlip', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == destId
+      && data.name is string && data.name.size() >= 2 && data.name.size() <= 140
+      && isValidDistrict(data.district)
+      && data.upazila is string && data.upazila.size() >= 2 && data.upazila.size() <= 100
+      && data.categoryLabel is string && data.categoryLabel.size() >= 2 && data.categoryLabel.size() <= 80
+      && data.biome in ['Swamp Forests', 'Waterfalls', 'Tea Gardens', 'Haors & Wetlands', 'Sacred Heritage', 'River Confluences']
+      && data.seasonTag in ['monsoon', 'winter', 'spring', 'all']
+      && data.bestSeason is string && data.bestSeason.size() >= 2 && data.bestSeason.size() <= 60
+      && data.duration is string && data.duration.size() >= 2 && data.duration.size() <= 60
+      && data.entryFeeBdt is number && data.entryFeeBdt >= 0 && data.entryFeeBdt <= 50000
+      && data.rating is number && data.rating >= 0 && data.rating <= 5
+      && data.reviewCount is number && data.reviewCount >= 0 && data.reviewCount <= 1000000
+      && data.description is string && data.description.size() >= 10 && data.description.size() <= 1200
+      && data.highlights is list && data.highlights.size() >= 1 && data.highlights.size() <= 10 && data.highlights[0] is string
+      && isSafeImageUrl(data.image, 300000)
+      && data.alt is string && data.alt.size() >= 2 && data.alt.size() <= 300
+      && data.verified is bool
+      && data.ecoCertified is bool
+      && data.hiddenGem is bool
+      && data.mapX is number && data.mapX >= 0 && data.mapX <= 100
+      && data.mapY is number && data.mapY >= 0 && data.mapY <= 100
+      && data.isHouseboatSlip is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidHotelDoc(data, hotelId) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'name', 'district', 'badgeLocation', 'classification', 'stars', 'typology',
+        'location', 'score', 'scoreLabel', 'reviewCount', 'selectedRoom', 'roomSpecs', 'roomDescription',
+        'amenities', 'inclusionTags', 'priceRateLabel', 'priceBdt', 'priceUnit', 'taxNote',
+        'photoCount', 'freeCancellation', 'image', 'alt', 'roomOptions', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'ownerId', 'name', 'district', 'badgeLocation', 'classification', 'stars', 'typology',
+        'location', 'score', 'scoreLabel', 'reviewCount', 'selectedRoom', 'roomSpecs', 'roomDescription',
+        'amenities', 'inclusionTags', 'priceRateLabel', 'priceBdt', 'priceUnit', 'taxNote',
+        'photoCount', 'freeCancellation', 'image', 'alt', 'roomOptions', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == hotelId
+      && isValidId(data.ownerId)
+      && data.name is string && data.name.size() >= 2 && data.name.size() <= 140
+      && isValidDistrict(data.district)
+      && data.badgeLocation is string && data.badgeLocation.size() >= 2 && data.badgeLocation.size() <= 80
+      && data.classification is string && data.classification.size() >= 2 && data.classification.size() <= 100
+      && data.stars in [3, 4, 5]
+      && data.typology in ['Luxury Eco-Resort', 'Heritage Tea Bungalow', 'Boutique Lake Villa', 'Haor Premium Houseboat', 'Rainforest Forest Lodge']
+      && data.location is string && data.location.size() >= 2 && data.location.size() <= 140
+      && data.score is number && data.score >= 0 && data.score <= 10
+      && data.scoreLabel is string && data.scoreLabel.size() >= 2 && data.scoreLabel.size() <= 40
+      && data.reviewCount is number && data.reviewCount >= 0 && data.reviewCount <= 1000000
+      && data.selectedRoom is string && data.selectedRoom.size() >= 2 && data.selectedRoom.size() <= 120
+      && data.roomSpecs is string && data.roomSpecs.size() >= 2 && data.roomSpecs.size() <= 140
+      && data.roomDescription is string && data.roomDescription.size() >= 5 && data.roomDescription.size() <= 1000
+      && data.amenities is list && data.amenities.size() >= 1 && data.amenities.size() <= 12 && data.amenities[0] is map
+      && data.inclusionTags is list && data.inclusionTags.size() <= 12 && (data.inclusionTags.size() == 0 || data.inclusionTags[0] is string)
+      && data.priceRateLabel is string && data.priceRateLabel.size() >= 2 && data.priceRateLabel.size() <= 80
+      && data.priceBdt is number && data.priceBdt >= 500 && data.priceBdt <= 500000
+      && data.priceUnit is string && data.priceUnit.size() >= 1 && data.priceUnit.size() <= 40
+      && data.taxNote is string && data.taxNote.size() >= 1 && data.taxNote.size() <= 100
+      && data.photoCount is number && data.photoCount >= 1 && data.photoCount <= 100
+      && data.freeCancellation is bool
+      && isSafeImageUrl(data.image, 300000)
+      && data.alt is string && data.alt.size() >= 2 && data.alt.size() <= 300
+      && data.roomOptions is list && data.roomOptions.size() >= 1 && data.roomOptions.size() <= 10 && data.roomOptions[0] is map
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidGuideDoc(data, guideId) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'name', 'role', 'district', 'bio', 'languages', 'specialization',
+        'rating', 'toursCompleted', 'rateBdt', 'image', 'alt', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'ownerId', 'name', 'role', 'district', 'bio', 'languages', 'specialization',
+        'rating', 'toursCompleted', 'rateBdt', 'image', 'alt', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == guideId
+      && isValidId(data.ownerId)
+      && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+      && data.role is string && data.role.size() >= 2 && data.role.size() <= 120
+      && isValidDistrict(data.district)
+      && data.bio is string && data.bio.size() >= 10 && data.bio.size() <= 1000
+      && data.languages is string && data.languages.size() >= 2 && data.languages.size() <= 120
+      && data.specialization is string && data.specialization.size() >= 2 && data.specialization.size() <= 120
+      && data.rating is number && data.rating >= 0 && data.rating <= 5
+      && data.toursCompleted is number && data.toursCompleted >= 0 && data.toursCompleted <= 100000
+      && data.rateBdt is number && data.rateBdt >= 300 && data.rateBdt <= 100000
+      && isSafeImageUrl(data.image, 300000)
+      && data.alt is string && data.alt.size() >= 2 && data.alt.size() <= 300
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidDishDoc(data, dishId) {
+      return data.keys().hasAll([
+        'id', 'category', 'name', 'description', 'restaurant', 'district', 'priceBdt', 'spiceLevel', 'image', 'alt', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'category', 'name', 'description', 'restaurant', 'district', 'priceBdt', 'spiceLevel', 'image', 'alt', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == dishId
+      && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+      && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+      && data.description is string && data.description.size() >= 10 && data.description.size() <= 1000
+      && data.restaurant is string && data.restaurant.size() >= 2 && data.restaurant.size() <= 140
+      && isValidDistrict(data.district)
+      && data.priceBdt is number && data.priceBdt >= 10 && data.priceBdt <= 50000
+      && data.spiceLevel is string && data.spiceLevel.size() >= 2 && data.spiceLevel.size() <= 80
+      && isSafeImageUrl(data.image, 300000)
+      && data.alt is string && data.alt.size() >= 2 && data.alt.size() <= 300
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidPackageDoc(data, pkgId) {
+      return data.keys().hasAll([
+        'id', 'ownerId', 'title', 'duration', 'districts', 'highlights', 'includes', 'priceBdt', 'rating', 'image', 'alt', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'ownerId', 'title', 'duration', 'districts', 'highlights', 'includes', 'priceBdt', 'rating', 'image', 'alt', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == pkgId
+      && isValidId(data.ownerId)
+      && data.title is string && data.title.size() >= 2 && data.title.size() <= 140
+      && data.duration is string && data.duration.size() >= 2 && data.duration.size() <= 80
+      && data.districts is string && data.districts.size() >= 2 && data.districts.size() <= 120
+      && data.highlights is list && data.highlights.size() >= 1 && data.highlights.size() <= 10 && data.highlights[0] is string
+      && data.includes is string && data.includes.size() >= 2 && data.includes.size() <= 300
+      && data.priceBdt is number && data.priceBdt >= 500 && data.priceBdt <= 1000000
+      && data.rating is number && data.rating >= 0 && data.rating <= 5
+      && isSafeImageUrl(data.image, 300000)
+      && data.alt is string && data.alt.size() >= 2 && data.alt.size() <= 300
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidBookingDoc(data, bookingId) {
+      return data.keys().hasAll([
+        'id', 'refCode', 'userId', 'partnerId', 'targetType', 'targetId', 'targetTitle',
+        'targetSubtitle', 'targetImage', 'guestName', 'guestEmail', 'guestPhone',
+        'checkInDate', 'nightsOrDays', 'totalBdt', 'ecoFundBdt', 'notes', 'status',
+        'paymentMethod', 'paymentStatus', 'transactionId', 'paidBdt', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'refCode', 'userId', 'partnerId', 'targetType', 'targetId', 'targetTitle',
+        'targetSubtitle', 'targetImage', 'guestName', 'guestEmail', 'guestPhone',
+        'checkInDate', 'nightsOrDays', 'totalBdt', 'ecoFundBdt', 'notes', 'status',
+        'paymentMethod', 'paymentStatus', 'transactionId', 'paidBdt', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == bookingId
+      && data.refCode is string && data.refCode.size() >= 4 && data.refCode.size() <= 32
+      && isValidId(data.userId)
+      && isValidId(data.partnerId)
+      && data.targetType in ['stay', 'guide', 'package', 'itinerary', 'restaurant']
+      && data.targetId is string && data.targetId.size() >= 1 && data.targetId.size() <= 128
+      && data.targetTitle is string && data.targetTitle.size() >= 2 && data.targetTitle.size() <= 160
+      && data.targetSubtitle is string && data.targetSubtitle.size() <= 200
+      && isSafeOptionalImageUrl(data.targetImage, 300000)
+      && data.guestName is string && data.guestName.size() >= 2 && data.guestName.size() <= 100
+      && data.guestEmail is string && data.guestEmail.size() >= 3 && data.guestEmail.size() <= 160
+      && data.guestPhone is string && data.guestPhone.size() >= 5 && data.guestPhone.size() <= 32
+      && data.checkInDate is string && data.checkInDate.size() >= 4 && data.checkInDate.size() <= 32
+      && data.nightsOrDays is number && data.nightsOrDays >= 1 && data.nightsOrDays <= 60
+      && data.totalBdt is number && data.totalBdt >= 0 && data.totalBdt <= 10000000
+      && data.ecoFundBdt is number && data.ecoFundBdt >= 0 && data.ecoFundBdt <= 1000000
+      && data.notes is string && data.notes.size() <= 500
+      && data.status in ['pending', 'confirmed', 'completed', 'cancelled']
+      && data.paymentMethod in ['bkash', 'nagad', 'card', 'pay_on_arrival']
+      && data.paymentStatus in ['unpaid', 'verifying', 'paid', 'refunded']
+      && data.transactionId is string && data.transactionId.size() <= 64
+      && data.paidBdt is number && data.paidBdt >= 0 && data.paidBdt <= 10000000
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidSubscriberDoc(data, subscriberId) {
+      return data.keys().hasAll(['id', 'email', 'source', 'subscribedAt'])
+        && data.keys().hasOnly(['id', 'email', 'source', 'subscribedAt'])
+        && isValidId(data.id) && data.id == subscriberId
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && data.source is string && data.source.size() >= 1 && data.source.size() <= 40
+        && data.subscribedAt is timestamp;
+    }
+
+    function isValidReviewDoc(data, reviewId) {
+      return data.keys().hasAll([
+        'id', 'userId', 'authorName', 'authorAvatar', 'targetType', 'targetId', 'targetName', 'rating', 'comment', 'visitDate', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'userId', 'authorName', 'authorAvatar', 'targetType', 'targetId', 'targetName', 'rating', 'comment', 'visitDate', 'featuredOnHome', 'hidden', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == reviewId
+      && isValidId(data.userId)
+      && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 100
+      && data.authorAvatar is string && data.authorAvatar.size() <= 512
+      && data.targetType in ['destination', 'hotel']
+      && isValidId(data.targetId)
+      && data.targetName is string && data.targetName.size() >= 2 && data.targetName.size() <= 160
+      && data.rating is number && data.rating >= 1 && data.rating <= 5
+      && data.comment is string && data.comment.size() >= 4 && data.comment.size() <= 600
+      && data.visitDate is string && data.visitDate.size() >= 2 && data.visitDate.size() <= 40
+      && (!('featuredOnHome' in data) || data.featuredOnHome is bool)
+      && (!('hidden' in data) || data.hidden is bool)
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidPaymentSettingsDoc(data, settingId) {
+      return data.keys().hasAll([
+        'id', 'bkashNumber', 'bkashAccountType', 'nagadNumber', 'nagadAccountType',
+        'bkashEnabled', 'nagadEnabled', 'cardGatewayEnabled', 'payOnArrivalEnabled',
+        'paymentInstructions', 'updatedBy', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id', 'bkashNumber', 'bkashAccountType', 'nagadNumber', 'nagadAccountType',
+        'bkashEnabled', 'nagadEnabled', 'cardGatewayEnabled', 'payOnArrivalEnabled',
+        'demoSandboxEnabled', 'paymentInstructions', 'updatedBy', 'updatedAt'
+      ])
+      && isValidId(data.id) && data.id == settingId
+      && data.bkashNumber is string && data.bkashNumber.size() >= 5 && data.bkashNumber.size() <= 32
+      && data.bkashAccountType in ['Merchant', 'Personal', 'Agent']
+      && data.nagadNumber is string && data.nagadNumber.size() >= 5 && data.nagadNumber.size() <= 32
+      && data.nagadAccountType in ['Merchant', 'Personal', 'Agent']
+      && data.bkashEnabled is bool
+      && data.nagadEnabled is bool
+      && data.cardGatewayEnabled is bool
+      && data.payOnArrivalEnabled is bool
+      && (!('demoSandboxEnabled' in data) || data.demoSandboxEnabled is bool)
+      && data.paymentInstructions is string && data.paymentInstructions.size() <= 300
+      && isValidId(data.updatedBy)
+      && data.updatedAt is timestamp;
+    }
+
+    // 4. User Account Profiles & Private Subcollections
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserDoc(incoming(), userId)
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().role == 'tourist' && incoming().approvalStatus == 'approved') ||
+          ((incoming().role == 'hotel_manager' || incoming().role == 'tour_guide') && incoming().approvalStatus == 'pending')
+        );
+
+      allow update: if isEmailVerified()
+        && isValidId(userId)
+        && isValidUserDoc(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().authProvider == existing().authProvider
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().approvalStatus == existing().approvalStatus
+            && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'phone', 'avatar', 'updatedAt'])
+          ) || (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['approvalStatus', 'role', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(userId);
+
+      match /wishlist/{itemId} {
+        allow get: if isValidId(userId) && isValidId(itemId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isEmailVerified()
+          && isValidId(userId)
+          && isValidId(itemId)
+          && isOwner(userId)
+          && isValidWishlistDoc(incoming(), itemId, userId)
+          && incoming().createdAt == request.time;
+        allow delete: if isEmailVerified()
+          && isValidId(userId)
+          && isValidId(itemId)
+          && (isOwner(userId) || isAdmin());
+      }
+
+      match /savedTrips/{tripId} {
+        allow get: if isValidId(userId) && isValidId(tripId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isEmailVerified()
+          && isValidId(userId)
+          && isValidId(tripId)
+          && isOwner(userId)
+          && isValidSavedTripDoc(incoming(), tripId, userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isEmailVerified()
+          && isValidId(userId)
+          && isValidId(tripId)
+          && isOwner(userId)
+          && isValidSavedTripDoc(incoming(), tripId, userId)
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time;
+        allow delete: if isEmailVerified()
+          && isValidId(userId)
+          && isValidId(tripId)
+          && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // 5. Trusted Admin Records (Read-Only from Client)
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    // 6. Public Discovery Catalog Collections (Live Sync)
+    match /destinations/{destId} {
+      allow get: if isValidId(destId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(destId)
+        && isValidDestinationDoc(incoming(), destId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(destId)
+        && isValidDestinationDoc(incoming(), destId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(destId);
+    }
+
+    match /hotels/{hotelId} {
+      allow get: if isValidId(hotelId);
+      allow list: if true;
+      allow create: if isValidId(hotelId)
+        && isValidHotelDoc(incoming(), hotelId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isApprovedPartner('hotel_manager') && incoming().ownerId == request.auth.uid)
+        );
+      allow update: if isValidId(hotelId)
+        && isValidHotelDoc(incoming(), hotelId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isApprovedPartner('hotel_manager') && existing().ownerId == request.auth.uid)
+        );
+      allow delete: if isValidId(hotelId) && (
+        isAdmin() ||
+        (isApprovedPartner('hotel_manager') && existing().ownerId == request.auth.uid)
+      );
+    }
+
+    match /tourGuides/{guideId} {
+      allow get: if isValidId(guideId);
+      allow list: if true;
+      allow create: if isValidId(guideId)
+        && isValidGuideDoc(incoming(), guideId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isApprovedPartner('tour_guide') && incoming().ownerId == request.auth.uid)
+        );
+      allow update: if isValidId(guideId)
+        && isValidGuideDoc(incoming(), guideId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isApprovedPartner('tour_guide') && existing().ownerId == request.auth.uid)
+        );
+      allow delete: if isValidId(guideId) && (
+        isAdmin() ||
+        (isApprovedPartner('tour_guide') && existing().ownerId == request.auth.uid)
+      );
+    }
+
+    match /dishes/{dishId} {
+      allow get: if isValidId(dishId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(dishId)
+        && isValidDishDoc(incoming(), dishId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(dishId)
+        && isValidDishDoc(incoming(), dishId)
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(dishId);
+    }
+
+    match /packages/{packageId} {
+      allow get: if isValidId(packageId);
+      allow list: if true;
+      allow create: if isValidId(packageId)
+        && isValidPackageDoc(incoming(), packageId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          ((isApprovedPartner('tour_guide') || isApprovedPartner('hotel_manager')) && incoming().ownerId == request.auth.uid)
+        );
+      allow update: if isValidId(packageId)
+        && isValidPackageDoc(incoming(), packageId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          ((isApprovedPartner('tour_guide') || isApprovedPartner('hotel_manager')) && existing().ownerId == request.auth.uid)
+        );
+      allow delete: if isValidId(packageId) && (
+        isAdmin() ||
+        ((isApprovedPartner('tour_guide') || isApprovedPartner('hotel_manager')) && existing().ownerId == request.auth.uid)
+      );
+    }
+
+    // 7. Live Bookings (Traveler + Assigned Partner + Admin)
+    match /bookings/{bookingId} {
+      allow get: if isValidId(bookingId) && (
+        isAdmin() ||
+        (isSignedIn() && (existing().userId == request.auth.uid || existing().partnerId == request.auth.uid))
+      );
+
+      allow list: if isAdmin() || (
+        isSignedIn() && (resource.data.userId == request.auth.uid || resource.data.partnerId == request.auth.uid)
+      );
+
+      allow create: if isEmailVerified()
+        && isValidId(bookingId)
+        && isValidBookingDoc(incoming(), bookingId)
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().paymentStatus in ['unpaid', 'verifying']
+        && incoming().paidBdt == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isEmailVerified()
+        && isValidId(bookingId)
+        && isValidBookingDoc(incoming(), bookingId)
+        && incoming().id == existing().id
+        && incoming().refCode == existing().refCode
+        && incoming().userId == existing().userId
+        && incoming().partnerId == existing().partnerId
+        && incoming().targetType == existing().targetType
+        && incoming().targetId == existing().targetId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'paymentStatus', 'paidBdt', 'transactionId', 'notes', 'updatedAt'
+            ])
+          ) || (
+            existing().userId == request.auth.uid
+            && existing().status in ['pending', 'confirmed']
+            && incoming().status == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) || (
+            existing().userId == request.auth.uid
+            && existing().paymentStatus == 'unpaid'
+            && incoming().paymentStatus == 'verifying'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'paymentMethod', 'paymentStatus', 'transactionId', 'updatedAt'
+            ])
+          ) || (
+            existing().partnerId == request.auth.uid
+            && (
+              (existing().status == 'pending' && incoming().status in ['confirmed', 'cancelled']) ||
+              (existing().status == 'confirmed' && incoming().status == 'completed') ||
+              (incoming().status == existing().status)
+            )
+            && incoming().paymentStatus in ['unpaid', 'verifying', 'paid']
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'paymentStatus', 'paidBdt', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(bookingId);
+    }
+
+    // 8. Public Verified Traveler Reviews
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if true;
+
+      allow create: if isEmailVerified()
+        && isValidId(reviewId)
+        && isValidReviewDoc(incoming(), reviewId)
+        && incoming().userId == request.auth.uid
+        && (!('featuredOnHome' in incoming()) || incoming().featuredOnHome == false || isAdmin())
+        && (!('hidden' in incoming()) || incoming().hidden == false)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isEmailVerified()
+        && isValidId(reviewId)
+        && isValidReviewDoc(incoming(), reviewId)
+        && incoming().id == existing().id
+        && incoming().userId == existing().userId
+        && incoming().targetType == existing().targetType
+        && incoming().targetId == existing().targetId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            existing().userId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'comment', 'visitDate', 'updatedAt'])
+          ) || (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'comment', 'visitDate', 'featuredOnHome', 'hidden', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isEmailVerified() && isValidId(reviewId) && (
+        existing().userId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // 9. Tea Leaf Chronicle Newsletter Subscribers
+    match /newsletterSubscribers/{subscriberId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(subscriberId)
+        && isValidSubscriberDoc(incoming(), subscriberId)
+        && incoming().subscribedAt == request.time;
+      allow delete: if isAdmin() && isValidId(subscriberId);
+    }
+
+    // 10. Admin-Managed Platform Payment Settings
+    match /platformSettings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && isValidId(settingId)
+        && settingId == 'payment'
+        && isValidPaymentSettingsDoc(incoming(), settingId)
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}

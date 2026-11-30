@@ -1,0 +1,6 @@
+{
+  "name": "SylTour",
+  "description": "Discover the soul and verdant mist of Greater Sylhet — eco-tourism sanctuaries, heritage tea bungalows, licensed local guides, and AI-curated itineraries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
